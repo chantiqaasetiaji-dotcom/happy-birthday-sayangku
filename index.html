@@ -18,7 +18,7 @@
       --vanilla-cream: #FFF8EE;
       --blush-petal: #F7D6DA;
       /* Turunan lembut */
-      --misty-soft: #EBF3F8;
+      --misty-soft: #EEF5F9;
       --text-main: var(--midnight-lagoon);
       --text-muted: #3A5668;
     }
@@ -30,9 +30,9 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--misty-sky);
       background-image:
-        radial-gradient(circle at 12% 14%, rgba(30, 58, 76, 0.14) 0, transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(158, 82, 94, 0.18) 0, transparent 36%),
-        radial-gradient(circle at 50% 92%, rgba(168, 195, 177, 0.55) 0, transparent 44%);
+        radial-gradient(circle at 12% 14%, rgba(30, 58, 76, 0.16) 0, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(158, 82, 94, 0.16) 0, transparent 38%),
+        radial-gradient(circle at 50% 94%, rgba(168, 195, 177, 0.58) 0, transparent 48%);
       color: var(--text-main);
       line-height: 1.65;
       overflow-x: hidden;
@@ -72,12 +72,9 @@
       cursor: pointer;
       user-select: none;
       animation: faceFloat 2s ease-in-out infinite;
-      transition: transform 0.15s ease;
     }
 
-    .loader-face-wrap.boop {
-      animation: faceBoop 0.35s ease;
-    }
+    .loader-face-wrap.boop { animation: faceBoop 0.35s ease; }
 
     @keyframes faceFloat {
       0%, 100% { transform: translateY(0) rotate(-3deg); }
@@ -124,7 +121,7 @@
 
     .loader-bar-fill {
       height: 100%;
-      width: 10%;
+      width: 12%;
       background: linear-gradient(90deg, var(--sage-leaf), var(--blush-petal));
       border-radius: 999px;
       transition: width 0.25s ease;
@@ -172,9 +169,10 @@
       background: var(--misty-soft);
       border-radius: 28px;
       padding: 28px 24px;
-      border: 2px solid var(--midnight-lagoon);
-      box-shadow: 0 18px 40px rgba(30, 58, 76, 0.18);
+      border: 2px solid rgba(30, 58, 76, 0.18);
+      box-shadow: 0 22px 46px rgba(30, 58, 76, 0.18);
       position: relative;
+      overflow: hidden;
     }
 
     .section-title {
@@ -205,10 +203,7 @@
       transition: all 0.25s ease;
     }
 
-    .dot.active {
-      width: 28px;
-      background: var(--rosewood);
-    }
+    .dot.active { width: 28px; background: var(--rosewood); }
 
     .page-label {
       text-align: center;
@@ -219,134 +214,147 @@
       letter-spacing: 0.5px;
     }
 
-    /* ========= HALAMAN 1: HERO ========= */
+    /* ========= HALAMAN 1: EDITORIAL HERO + BUNGA ORGANIK ========= */
     .hero-card {
+      padding: 0 0 26px;
       text-align: center;
-      background: linear-gradient(180deg, var(--misty-soft) 0%, #DFECF3 100%);
-      overflow: hidden;
+      background: linear-gradient(180deg, var(--misty-soft) 0%, #E2EDF4 100%);
     }
 
-    .top-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .hero-header-bar {
       background: var(--midnight-lagoon);
       color: var(--vanilla-cream);
-      font-size: 0.84rem;
+      padding: 13px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 6px 18px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      letter-spacing: 0.4px;
     }
 
     .edition-badge {
-      display: inline-block;
-      margin-left: 6px;
       background: var(--sage-leaf);
       color: var(--midnight-lagoon);
       font-size: 0.72rem;
       font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
-      opacity: 0;
-      transform: scale(0.7);
-      transition: all 0.28s ease;
+      transition: transform 0.25s ease, background 0.25s ease;
     }
 
-    .edition-badge.show {
-      opacity: 1;
-      transform: scale(1);
+    .edition-badge.pop {
+      transform: scale(1.1);
+      background: var(--blush-petal);
     }
 
-    .bouquet-wrap {
-      width: 170px;
-      height: 164px;
-      margin: 8px auto 6px;
+    .organic-flower-wrap {
+      width: 220px;
+      height: 196px;
+      margin: 12px auto 0;
+      cursor: pointer;
+      user-select: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      animation: bouquetSway 3.6s ease-in-out infinite;
     }
 
-    .bouquet-wrap:active { transform: scale(0.94); }
+    .stem-group-1 { transform-origin: 110px 185px; animation: swayLeft 4.4s ease-in-out infinite; }
+    .stem-group-2 { transform-origin: 110px 185px; animation: swayRight 5s ease-in-out infinite; }
+    .stem-group-3 { transform-origin: 110px 185px; animation: swayCenter 4.1s ease-in-out infinite; }
 
-    @keyframes bouquetSway {
-      0%, 100% { transform: rotate(-2.5deg); }
-      50% { transform: rotate(2.5deg); }
+    .bloom-outer {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.45s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .organic-flower-wrap.bloomed .bloom-outer {
+      transform: scale(1.12) rotate(9deg);
+    }
+
+    @keyframes swayLeft {
+      0%, 100% { transform: rotate(-2.4deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+
+    @keyframes swayRight {
+      0%, 100% { transform: rotate(2.2deg); }
+      50% { transform: rotate(-2deg); }
+    }
+
+    @keyframes swayCenter {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.6deg); }
     }
 
     .tap-hint {
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-bottom: 14px;
+      padding: 0 20px;
     }
 
-    .hero-inner-frame {
-      background: var(--vanilla-cream);
-      border: 2px dashed var(--rosewood);
-      border-radius: 22px;
-      padding: 24px 20px 26px;
-      position: relative;
+    .hero-body {
+      padding: 0 24px;
     }
 
     .hero-title {
       font-family: 'Caveat', cursive;
-      font-size: 3rem;
+      font-size: 3.1rem;
       line-height: 1.02;
       color: var(--midnight-lagoon);
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
     .micro-quote {
       display: inline-block;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       color: var(--rosewood);
       font-weight: 600;
-      background: rgba(168, 195, 177, 0.28);
-      padding: 6px 14px;
+      background: rgba(168, 195, 177, 0.34);
+      padding: 7px 16px;
       border-radius: 999px;
       cursor: pointer;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .micro-quote:hover { background: rgba(168, 195, 177, 0.5); transform: scale(1.02); }
+    .micro-quote:hover { background: rgba(168, 195, 177, 0.56); transform: scale(1.02); }
 
     .hero-cta-note {
       font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .hero-actions {
-      display: flex;
+    .hero-action-bar {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--vanilla-cream);
+      padding: 6px 8px 6px 6px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(30, 58, 76, 0.14);
+      border: 1.5px solid rgba(30, 58, 76, 0.12);
     }
 
     .wax-seal {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
       border: 2px solid var(--vanilla-cream);
       background: var(--rosewood);
       color: var(--vanilla-cream);
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(158, 82, 94, 0.4);
       animation: sealWiggle 2.4s ease-in-out infinite;
     }
 
-    .wax-seal.popped {
-      animation: sealPop 0.38s ease forwards;
-    }
+    .wax-seal.popped { animation: sealPop 0.38s ease forwards; }
 
     @keyframes sealWiggle {
       0%, 82%, 100% { transform: rotate(0deg) scale(1); }
@@ -372,7 +380,7 @@
       font-family: inherit;
       font-size: 0.94rem;
       font-weight: 700;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border: none;
       border-radius: 999px;
       cursor: pointer;
@@ -383,16 +391,23 @@
 
     .btn-primary {
       background: var(--rosewood);
-      box-shadow: 0 8px 18px rgba(158, 82, 94, 0.32);
+      box-shadow: 0 8px 18px rgba(158, 82, 94, 0.28);
     }
 
     .btn-primary:hover { background: var(--midnight-lagoon); }
+
+    .btn-sage {
+      background: var(--sage-leaf);
+      color: var(--midnight-lagoon);
+    }
+
+    .btn-sage:hover { background: var(--midnight-lagoon); color: var(--vanilla-cream); }
 
     .btn-ghost {
       background: transparent;
       color: var(--midnight-lagoon);
       border: 2px solid var(--midnight-lagoon);
-      padding: 10px 20px;
+      padding: 10px 18px;
     }
 
     .btn-ghost:hover { background: var(--midnight-lagoon); color: var(--vanilla-cream); }
@@ -404,7 +419,7 @@
       gap: 10px;
       margin-top: 22px;
       padding-top: 16px;
-      border-top: 1.5px dashed rgba(30, 58, 76, 0.25);
+      border-top: 1.5px dashed rgba(30, 58, 76, 0.22);
     }
 
     /* ========= HALAMAN 2: SURAT ========= */
@@ -471,14 +486,14 @@
       to { opacity: 1; transform: translateY(0) scale(1) rotate(-1deg); }
     }
 
-    /* ========= HALAMAN 4: KUE BERTUMPUK + TICKET + POMPA ========= */
-    .final-section { text-align: center; }
+    /* ========= HALAMAN 4: KUE + POTONG KUE ========= */
+    .cake-section { text-align: center; }
 
     .cake-stage {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      margin: 6px auto 10px;
+      margin: 8px auto 10px;
       cursor: pointer;
     }
 
@@ -493,7 +508,7 @@
 
     .candle-num {
       font-weight: 800;
-      font-size: 2.5rem;
+      font-size: 2.55rem;
       line-height: 1;
       color: var(--rosewood);
       position: relative;
@@ -561,19 +576,58 @@
       font-size: 0.9rem;
       font-weight: 700;
       color: var(--rosewood);
-      margin: 6px 0 18px;
+      margin: 6px 0 16px;
     }
 
-    /* Boarding Pass */
+    .cut-cake-box {
+      background: var(--vanilla-cream);
+      border: 2px solid var(--sage-leaf);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .slice-result {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(168, 195, 177, 0.28);
+      border-radius: 14px;
+      animation: popIn 0.35s ease;
+    }
+
+    .slice-result.show { display: block; }
+
+    .slice-icon {
+      font-size: 2.2rem;
+      display: inline-block;
+      animation: sliceBounce 0.6s ease;
+    }
+
+    @keyframes sliceBounce {
+      0% { transform: scale(0.4) rotate(-15deg); }
+      60% { transform: scale(1.18) rotate(8deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .slice-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--midnight-lagoon);
+      margin-top: 4px;
+    }
+
+    /* ========= HALAMAN 5: BOARDING PASS + POMPA KANGEN ========= */
+    .final-section { text-align: center; }
+
     .boarding-pass {
       background: var(--midnight-lagoon);
       color: var(--vanilla-cream);
       border-radius: 18px;
-      padding: 16px 18px;
-      margin: 14px 0 18px;
+      padding: 18px 20px;
+      margin: 10px 0 18px;
       text-align: left;
       border: 2px dashed var(--sage-leaf);
-      position: relative;
     }
 
     .bp-top {
@@ -593,7 +647,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .bp-city {
@@ -615,13 +669,13 @@
     .bp-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       color: var(--misty-sky);
       border-top: 1px solid rgba(200, 220, 232, 0.25);
-      padding-top: 8px;
+      padding-top: 9px;
     }
 
-    /* Pompa / Isi Tangki Kangen 0% -> 200% */
+    /* Pompa / Isi Tangki Kangen */
     .pump-box {
       background: var(--vanilla-cream);
       border: 2px solid var(--sage-leaf);
@@ -675,7 +729,7 @@
 
     .btn-wa {
       width: 100%;
-      margin-top: 10px;
+      margin-top: 8px;
       background: #7A95A5;
       opacity: 0.68;
       padding: 14px 22px;
@@ -723,7 +777,8 @@
 
     @media (max-width: 480px) {
       .card { padding: 22px 16px; }
-      .hero-title { font-size: 2.55rem; }
+      .hero-card { padding: 0 0 22px; }
+      .hero-title { font-size: 2.65rem; }
       .bp-city { font-size: 1.05rem; }
     }
   </style>
@@ -743,47 +798,67 @@
     <button class="skip-btn" onclick="finishLoader()">masuk langsung →</button>
   </div>
 
-  <!-- ========= APP SHELL (MULTI-HALAMAN) ========= -->
+  <!-- ========= APP SHELL (5 HALAMAN) ========= -->
   <div class="app-shell">
 
-    <!-- HALAMAN 1: HERO (TANPA FOTO) -->
+    <!-- HALAMAN 1: HERO EDITORIAL + BUNGA SVG ORGANIK -->
     <section class="page-view active" id="page1">
       <div class="card hero-card">
-        <div>
-          <span class="top-pill">✨ Happy Zaki Day ✨</span>
+        <div class="hero-header-bar">
+          <span>✨ Happy Zaki Day</span>
           <span class="edition-badge" id="editionBadge">21st Edition</span>
         </div>
 
-        <div class="bouquet-wrap" onclick="tapBouquet(event)" title="Tap buketnya!">
-          <svg viewBox="0 0 180 175" width="166" height="160" xmlns="http://www.w3.org/2000/svg">
-            <!-- Kertas wrap -->
-            <path d="M56 96 L124 96 L104 158 L76 158 Z" fill="#1E3A4C" stroke="#FFF8EE" stroke-width="2.5"/>
-            <!-- Pita (berubah warna pas di-tap) -->
-            <path id="bouquetRibbon" d="M62 118 Q90 132 118 118" fill="none" stroke="#F7D6DA" stroke-width="11" stroke-linecap="round"/>
-            <circle id="bouquetKnot" cx="90" cy="124" r="7" fill="#F7D6DA"/>
-            <!-- Daun Sage -->
-            <ellipse cx="42" cy="82" rx="18" ry="8" transform="rotate(-28 42 82)" fill="#A8C3B1"/>
-            <ellipse cx="138" cy="82" rx="18" ry="8" transform="rotate(28 138 82)" fill="#A8C3B1"/>
-            <!-- Bunga-bunga -->
-            <circle cx="64" cy="72" r="20" fill="#9E525E"/>
-            <circle cx="116" cy="72" r="20" fill="#9E525E"/>
-            <circle cx="90" cy="52" r="22" fill="#F7D6DA"/>
-            <circle cx="52" cy="52" r="13" fill="#FFF8EE"/>
-            <circle cx="128" cy="52" r="13" fill="#FFF8EE"/>
-            <circle cx="90" cy="82" r="15" fill="#C8DCE8"/>
-            <circle cx="90" cy="74" r="6" fill="#1E3A4C"/>
-            <circle cx="64" cy="72" r="5" fill="#FFF8EE"/>
-            <circle cx="116" cy="72" r="5" fill="#FFF8EE"/>
+        <div class="organic-flower-wrap" id="organicFlower" onclick="tapBouquet(event)" title="Tap bunganya!">
+          <svg viewBox="0 0 220 196" width="210" height="186" xmlns="http://www.w3.org/2000/svg">
+            <!-- Kertas wrap melengkung -->
+            <path d="M74 128 C82 146, 92 170, 98 186 L122 186 C128 170, 138 146, 146 128 Z" fill="#1E3A4C" opacity="0.92"/>
+            <!-- Tangkai Kiri -->
+            <g class="stem-group-1">
+              <path d="M108 158 C94 128, 76 106, 60 80" fill="none" stroke="#3D6B59" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M84 118 C64 112, 48 100, 44 88 C58 88, 74 96, 84 118 Z" fill="#A8C3B1"/>
+              <g class="bloom-outer">
+                <path d="M60 80 C44 68, 40 48, 54 44 C64 41, 70 58, 60 80 Z" fill="#9E525E"/>
+                <path d="M60 80 C74 66, 84 52, 74 42 C64 34, 52 50, 60 80 Z" fill="#C47480"/>
+                <path d="M60 80 C46 78, 36 66, 42 56 C48 48, 58 62, 60 80 Z" fill="#F7D6DA" opacity="0.9"/>
+              </g>
+            </g>
+            <!-- Tangkai Kanan -->
+            <g class="stem-group-2">
+              <path d="M112 158 C126 126, 144 104, 162 78" fill="none" stroke="#3D6B59" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M134 118 C154 114, 172 102, 178 88 C162 88, 146 98, 134 118 Z" fill="#A8C3B1"/>
+              <g class="bloom-outer">
+                <path d="M162 78 C176 62, 182 44, 168 40 C156 36, 152 54, 162 78 Z" fill="#C8DCE8" stroke="#1E3A4C" stroke-width="1.2"/>
+                <path d="M162 78 C146 66, 138 50, 148 42 C158 34, 170 50, 162 78 Z" fill="#9E525E" opacity="0.88"/>
+                <path d="M162 78 C174 74, 186 64, 182 54 C176 46, 164 60, 162 78 Z" fill="#FFF8EE"/>
+              </g>
+            </g>
+            <!-- Tangkai Tengah Utama -->
+            <g class="stem-group-3">
+              <path d="M110 164 C108 122, 114 96, 110 56" fill="none" stroke="#2E5446" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M110 124 C90 112, 82 96, 86 82 C98 86, 108 102, 110 124 Z" fill="#A8C3B1"/>
+              <g class="bloom-outer">
+                <path d="M110 62 C88 46, 84 22, 100 18 C112 15, 118 36, 110 62 Z" fill="#F7D6DA"/>
+                <path d="M110 62 C132 46, 138 22, 122 18 C110 15, 104 36, 110 62 Z" fill="#9E525E"/>
+                <path d="M110 62 C92 60, 76 44, 86 32 C94 24, 106 40, 110 62 Z" fill="#FFF8EE"/>
+                <path d="M110 62 C128 60, 144 44, 134 32 C126 24, 114 40, 110 62 Z" fill="#C8DCE8"/>
+                <path d="M110 58 C102 44, 102 30, 110 26 C118 30, 118 44, 110 58 Z" fill="#9E525E"/>
+              </g>
+            </g>
+            <!-- Pita Organik (berubah warna pas di-tap) -->
+            <path id="bouquetRibbon" d="M78 136 Q110 152 142 136" fill="none" stroke="#F7D6DA" stroke-width="9" stroke-linecap="round"/>
+            <path id="ribbonTailL" d="M108 144 C98 158, 92 168, 86 176" fill="none" stroke="#F7D6DA" stroke-width="5" stroke-linecap="round"/>
+            <path id="ribbonTailR" d="M112 144 C122 158, 128 168, 134 176" fill="none" stroke="#F7D6DA" stroke-width="5" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="tap-hint">Tap buket bunganya buat ganti pita & jatuhin kelopak 🌸</div>
+        <div class="tap-hint" id="ribbonHint">Tap bunganya biar mekar, ganti pita & jatuhin kelopak 🌸</div>
 
-        <div class="hero-inner-frame">
+        <div class="hero-body">
           <h1 class="hero-title">happy birthday sayangku 🤍</h1>
           <div class="micro-quote" id="microQuote" onclick="cycleQuote()">sedikit ruang kecil untuk ngerayain kamu ✨</div>
           <p class="hero-cta-note">aku punya hadiah kecil-kecilan buat kamu, ayo buka</p>
 
-          <div class="hero-actions">
+          <div class="hero-action-bar">
             <button class="wax-seal" id="waxSeal" onclick="popSeal()" title="Pecahin segel wax">💌</button>
             <button class="btn btn-primary" onclick="goPage(2)">buka hadiah nya 🎁</button>
           </div>
@@ -846,12 +921,11 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
       </div>
     </section>
 
-    <!-- HALAMAN 4: KUE BERTUMPUK + BOARDING PASS + POMPA KANGEN -->
+    <!-- HALAMAN 4: KUE BERTUMPUK + POTONG KUE -->
     <section class="page-view" id="page4">
-      <div class="card final-section">
-        <h2 class="section-title">Tiup Lilin & Tiket Pulang</h2>
+      <div class="card cake-section">
+        <h2 class="section-title">Tiup Lilin Dulu!</h2>
 
-        <!-- Kue Bertumpuk 3 Tier -->
         <div class="cake-stage" onclick="blowCandles()">
           <div class="candles">
             <div class="candle-num">2<span class="flame" id="flame1"></span></div>
@@ -864,7 +938,26 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
         </div>
         <div class="cake-status" id="cakeStatus">Make a wish di hati, terus klik kuenya buat tiup lilin</div>
 
-        <!-- Boarding Pass Tangerang -> Bandung -->
+        <div class="cut-cake-box">
+          <button class="btn btn-sage" id="cutCakeBtn" onclick="cutCake()">potong kue 🍰</button>
+          <div class="slice-result" id="sliceResult">
+            <span class="slice-icon">🍰🍰</span>
+            <div class="slice-text">1 potong buat Zaki, 1 potong disimpen buat Lilie pas ketemu di Bandung</div>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-ghost" onclick="goPage(3)">← Note Jar</button>
+          <button class="btn btn-primary" onclick="goPage(5)">Ambil Tiket →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 5: BOARDING PASS + POMPA KANGEN + WA -->
+    <section class="page-view" id="page5">
+      <div class="card final-section">
+        <h2 class="section-title">Tiket Pulang & Pompa Kangen</h2>
+
         <div class="boarding-pass">
           <div class="bp-top">
             <span>BOARDING PASS</span>
@@ -876,12 +969,11 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
             <div class="bp-city">BANDUNG</div>
           </div>
           <div class="bp-meta">
-            <span>Tujuan: <strong>Ketemu Lilie ASAP</strong></span>
-            <span>Date: <strong>Soon / ASAP</strong></span>
+            <span>Tujuan: <strong>ketemu lilie</strong></span>
+            <span>Date: <strong>ASAP</strong></span>
           </div>
         </div>
 
-        <!-- Pompa / Tekan-Tahan Isi Tangki Kangen (0% -> 200%) -->
         <div class="pump-box">
           <div class="pump-header">
             <span>Isi Tangki Kangen</span>
@@ -897,20 +989,21 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
         <button class="btn btn-wa" id="waBtn" onclick="sendMissSignal()">kirim sinyal kangen 🌸</button>
 
         <div class="nav-row">
-          <button class="btn btn-ghost" onclick="goPage(3)">← Note Jar</button>
+          <button class="btn btn-ghost" onclick="goPage(4)">← Kue</button>
           <button class="btn btn-ghost" onclick="goPage(1)">Ulang dari Awal ↺</button>
         </div>
       </div>
     </section>
 
-    <!-- PROGRESS DOTS -->
+    <!-- PROGRESS DOTS (5 HALAMAN) -->
     <div class="progress-dots">
       <button class="dot active" onclick="goPage(1)" aria-label="Halaman 1"></button>
       <button class="dot" onclick="goPage(2)" aria-label="Halaman 2"></button>
       <button class="dot" onclick="goPage(3)" aria-label="Halaman 3"></button>
       <button class="dot" onclick="goPage(4)" aria-label="Halaman 4"></button>
+      <button class="dot" onclick="goPage(5)" aria-label="Halaman 5"></button>
     </div>
-    <div class="page-label" id="pageLabel">1 / 4</div>
+    <div class="page-label" id="pageLabel">1 / 5</div>
   </div>
 
   <script>
@@ -919,16 +1012,11 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
     let loaderPhotoIdx = 0;
     let loaderProgress = 12;
 
-    const photoTimer = setInterval(() => {
-      nextLoaderPhoto();
-    }, 520);
-
+    const photoTimer = setInterval(() => nextLoaderPhoto(), 520);
     const progressTimer = setInterval(() => {
       loaderProgress = Math.min(100, loaderProgress + 16);
       updateLoaderBar();
-      if (loaderProgress >= 100) {
-        setTimeout(finishLoader, 250);
-      }
+      if (loaderProgress >= 100) setTimeout(finishLoader, 250);
     }, 450);
 
     function nextLoaderPhoto() {
@@ -957,7 +1045,6 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
 
       const reacts = ["✨", "🤍", "😎", "🎉", "💗"];
       spawnFloatReact(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, reacts[Math.floor(Math.random() * reacts.length)]);
-
       if (loaderProgress >= 100) setTimeout(finishLoader, 220);
     }
 
@@ -971,27 +1058,41 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
     }
 
     /* ========= MULTI-PAGE NAVIGATION ========= */
-    let currentPage = 1;
     function goPage(num) {
-      currentPage = num;
       document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
       document.getElementById("page" + num).classList.add("active");
 
       const dots = document.querySelectorAll(".dot");
       dots.forEach((d, idx) => d.classList.toggle("active", idx === num - 1));
-      document.getElementById("pageLabel").textContent = `${num} / 4`;
+      document.getElementById("pageLabel").textContent = `${num} / 5`;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     /* ========= HALAMAN 1 INTERAKSI ========= */
-    const ribbonColors = ["#F7D6DA", "#A8C3B1", "#C8DCE8"];
+    const ribbonThemes = [
+      { color: "#F7D6DA", name: "Blush Petal" },
+      { color: "#A8C3B1", name: "Sage Leaf" },
+      { color: "#C8DCE8", name: "Misty Sky" },
+      { color: "#9E525E", name: "Rosewood" }
+    ];
     let ribbonIdx = 0;
+
     function tapBouquet(e) {
-      ribbonIdx = (ribbonIdx + 1) % ribbonColors.length;
-      const color = ribbonColors[ribbonIdx];
-      document.getElementById("bouquetRibbon").setAttribute("stroke", color);
-      document.getElementById("bouquetKnot").setAttribute("fill", color);
-      document.getElementById("editionBadge").classList.add("show");
+      ribbonIdx = (ribbonIdx + 1) % ribbonThemes.length;
+      const theme = ribbonThemes[ribbonIdx];
+      document.getElementById("bouquetRibbon").setAttribute("stroke", theme.color);
+      document.getElementById("ribbonTailL").setAttribute("stroke", theme.color);
+      document.getElementById("ribbonTailR").setAttribute("stroke", theme.color);
+
+      const flower = document.getElementById("organicFlower");
+      flower.classList.toggle("bloomed");
+      setTimeout(() => flower.classList.remove("bloomed"), 620);
+
+      const badge = document.getElementById("editionBadge");
+      badge.classList.add("pop");
+      setTimeout(() => badge.classList.remove("pop"), 300);
+
+      document.getElementById("ribbonHint").textContent = `Pita: ${theme.name} — tap lagi buat ganti ✨`;
       spawnPetals(["🌸", "🌷", "✨", "🤍"], 14);
       spawnFloatReact(e.clientX || window.innerWidth / 2, e.clientY || 220, "💐");
     }
@@ -1056,7 +1157,7 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
       }, 280);
     }
 
-    /* ========= HALAMAN 4: KUE BERTUMPUK ========= */
+    /* ========= HALAMAN 4: KUE & POTONG KUE ========= */
     let candlesOut = false;
     function blowCandles() {
       if (candlesOut) return;
@@ -1067,7 +1168,13 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
       spawnPetals(["✨", "🎉", "🌸", "💛"], 26);
     }
 
-    /* ========= HALAMAN 4: POMPA KANGEN (0% -> 200%) ========= */
+    function cutCake() {
+      document.getElementById("sliceResult").classList.add("show");
+      document.getElementById("cutCakeBtn").textContent = "udah dipotong! 🍰";
+      spawnPetals(["🍰", "✨", "💗"], 14);
+    }
+
+    /* ========= HALAMAN 5: POMPA KANGEN (0% -> 200%) ========= */
     let pumpVal = 0;
     let pumpHoldTimer = null;
     let lastMilestone = 0;
