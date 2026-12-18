@@ -9,14 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Palet Warna Baru */
+      /* Palet Warna Referensi */
       --mauve-dust: #CB96BA;
       --bluebell-frost: #B0B3D6;
       --venus-flower: #E0E4E7;
       --green-beryl: #D0DDC4;
       --duck-egg: #9BBCAC;
       --forest-frolic: #77A39A;
-      /* Turunan untuk keterbacaan */
+      /* Turunan Keterbacaan */
       --deep-forest: #2E4F4B;
       --cream-soft: #F7F8F9;
       --text-main: #2E4F4B;
@@ -467,15 +467,40 @@
       to { opacity: 1; transform: translateY(0) scale(1) rotate(-1deg); }
     }
 
-    /* ========= HALAMAN 4: KUE + TIER ATAS TERPOTONG ========= */
+    /* ========= HALAMAN 4: KUE BERTUMPUK + 2 PIRING SLICE ========= */
     .cake-section { text-align: center; }
 
     .cake-stage {
+      position: relative;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       margin: 8px auto 10px;
       cursor: pointer;
+    }
+
+    .cut-flash {
+      position: absolute;
+      top: 42px;
+      left: 50%;
+      width: 3px;
+      height: 0;
+      background: #FFFFFF;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
+      transform: translateX(-50%) rotate(18deg);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+    }
+
+    .cut-flash.active {
+      animation: knifeSlash 0.55s ease forwards;
+    }
+
+    @keyframes knifeSlash {
+      0% { height: 0; opacity: 1; }
+      45% { height: 158px; opacity: 1; }
+      100% { height: 158px; opacity: 0; }
     }
 
     .candles {
@@ -515,45 +540,13 @@
       to { transform: translateX(-50%) scale(1.08) rotate(3deg); }
     }
 
-    /* Tier atas bisa kepotong */
-    .tier-top-wrap {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      position: relative;
-      height: 46px;
-    }
-
-    .tier-top-main {
-      width: 78px;
+    .tier-top {
+      width: 112px;
       height: 46px;
       background: var(--green-beryl);
-      border-radius: 12px 0 0 4px;
+      border-radius: 12px 12px 4px 4px;
       border-top: 9px solid #FFFFFF;
       border-bottom: 5px solid var(--forest-frolic);
-      transition: border-radius 0.4s ease;
-    }
-
-    .tier-top-slice {
-      width: 34px;
-      height: 46px;
-      background: var(--green-beryl);
-      border-radius: 0 12px 4px 0;
-      border-top: 9px solid #FFFFFF;
-      border-bottom: 5px solid var(--forest-frolic);
-      position: relative;
-      transition: transform 0.65s cubic-bezier(.22, 1, .36, 1), border-left 0.3s ease;
-    }
-
-    .tier-top-wrap.cut .tier-top-main {
-      border-radius: 12px 3px 3px 4px;
-    }
-
-    .tier-top-wrap.cut .tier-top-slice {
-      transform: translate(24px, 8px) rotate(12deg);
-      border-left: 5px solid #FFFFFF;
-      box-shadow: -2px 0 0 var(--bluebell-frost);
-      border-radius: 4px 12px 4px 4px;
     }
 
     .tier-mid {
@@ -599,35 +592,51 @@
       margin-top: 8px;
     }
 
-    .slice-result {
+    .plates-grid {
       display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .plates-grid.show { display: grid; }
+
+    .slice-plate {
       background: rgba(208, 221, 196, 0.35);
-      border-radius: 14px;
+      border: 2px solid var(--duck-egg);
+      border-radius: 16px;
+      padding: 12px 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
       animation: popIn 0.35s ease;
     }
 
-    .slice-result.show { display: block; }
+    .slice-plate:hover { transform: translateY(-2px); }
 
-    .slice-icon {
-      font-size: 2.2rem;
-      display: inline-block;
-      animation: sliceBounce 0.6s ease;
+    .slice-plate.taken {
+      background: rgba(203, 150, 186, 0.22);
+      border-color: var(--mauve-dust);
     }
 
-    @keyframes sliceBounce {
-      0% { transform: scale(0.4) rotate(-15deg); }
-      60% { transform: scale(1.18) rotate(8deg); }
-      100% { transform: scale(1) rotate(0deg); }
+    .slice-plate.reserved {
+      background: rgba(176, 179, 214, 0.24);
+      border-color: var(--bluebell-frost);
+      cursor: default;
     }
 
-    .slice-text {
-      font-size: 0.9rem;
+    .plate-emoji { font-size: 1.9rem; display: block; margin-bottom: 2px; }
+    .plate-name { font-size: 0.88rem; font-weight: 800; color: var(--deep-forest); }
+    .plate-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    .slice-caption {
+      display: none;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--deep-forest);
-      margin-top: 4px;
+      margin-top: 12px;
     }
+
+    .slice-caption.show { display: block; animation: popIn 0.35s ease; }
 
     /* ========= HALAMAN 5: BOARDING PASS + POMPA KANGEN ========= */
     .final-section { text-align: center; }
@@ -662,11 +671,7 @@
       margin-bottom: 12px;
     }
 
-    .bp-city {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
+    .bp-city { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; }
 
     .bp-arrow {
       flex: 1;
@@ -687,7 +692,6 @@
       padding-top: 9px;
     }
 
-    /* Pompa / Isi Tangki Kangen */
     .pump-box {
       background: #FFFFFF;
       border: 2px solid var(--duck-egg);
@@ -760,6 +764,62 @@
       50% { transform: scale(1.03); }
     }
 
+    /* ========= HALAMAN 6: TUTUP BUKU MINIMALIS INTERAKTIF ========= */
+    .closing-card {
+      text-align: center;
+      padding: 46px 26px 32px;
+      background: linear-gradient(180deg, var(--cream-soft) 0%, rgba(208, 221, 196, 0.35) 100%);
+    }
+
+    .closing-date {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--forest-frolic);
+      background: rgba(155, 188, 172, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .closing-message {
+      font-family: 'Caveat', cursive;
+      font-size: 2.75rem;
+      line-height: 1.15;
+      color: var(--deep-forest);
+      cursor: pointer;
+      user-select: none;
+      margin: 0 auto 12px;
+      max-width: 400px;
+      transition: transform 0.25s cubic-bezier(.34, 1.56, .64, 1), color 0.25s ease;
+    }
+
+    .closing-message.popped {
+      transform: scale(1.06);
+      color: var(--mauve-dust);
+    }
+
+    .closing-tap-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .closing-wa-hint {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--forest-frolic);
+      text-decoration: none;
+      border-bottom: 1.5px dashed var(--duck-egg);
+      padding-bottom: 2px;
+    }
+
+    .closing-wa-hint:hover { color: var(--deep-forest); border-color: var(--mauve-dust); }
+
     /* Floating FX */
     .petal, .float-react {
       position: fixed;
@@ -792,6 +852,7 @@
       .hero-card { padding: 0 0 22px; }
       .hero-title { font-size: 2.65rem; }
       .bp-city { font-size: 1.05rem; }
+      .closing-message { font-size: 2.35rem; }
     }
   </style>
 </head>
@@ -810,7 +871,7 @@
     <button class="skip-btn" onclick="finishLoader()">masuk langsung →</button>
   </div>
 
-  <!-- ========= APP SHELL (5 HALAMAN) ========= -->
+  <!-- ========= APP SHELL (6 HALAMAN) ========= -->
   <div class="app-shell">
 
     <!-- HALAMAN 1: HERO EDITORIAL + BUNGA SVG ORGANIK -->
@@ -820,9 +881,7 @@
 
         <div class="organic-flower-wrap" id="organicFlower" onclick="tapBouquet(event)" title="Tap bunganya!">
           <svg viewBox="0 0 220 196" width="210" height="186" xmlns="http://www.w3.org/2000/svg">
-            <!-- Kertas wrap melengkung -->
             <path d="M74 128 C82 146, 92 170, 98 186 L122 186 C128 170, 138 146, 146 128 Z" fill="#77A39A" opacity="0.92"/>
-            <!-- Tangkai Kiri -->
             <g class="stem-group-1">
               <path d="M108 158 C94 128, 76 106, 60 80" fill="none" stroke="#5E877E" stroke-width="3.2" stroke-linecap="round"/>
               <path d="M84 118 C64 112, 48 100, 44 88 C58 88, 74 96, 84 118 Z" fill="#D0DDC4"/>
@@ -832,7 +891,6 @@
                 <path d="M60 80 C46 78, 36 66, 42 56 C48 48, 58 62, 60 80 Z" fill="#E0E4E7" opacity="0.95"/>
               </g>
             </g>
-            <!-- Tangkai Kanan -->
             <g class="stem-group-2">
               <path d="M112 158 C126 126, 144 104, 162 78" fill="none" stroke="#5E877E" stroke-width="3.2" stroke-linecap="round"/>
               <path d="M134 118 C154 114, 172 102, 178 88 C162 88, 146 98, 134 118 Z" fill="#D0DDC4"/>
@@ -842,7 +900,6 @@
                 <path d="M162 78 C174 74, 186 64, 182 54 C176 46, 164 60, 162 78 Z" fill="#FFFFFF"/>
               </g>
             </g>
-            <!-- Tangkai Tengah Utama -->
             <g class="stem-group-3">
               <path d="M110 164 C108 122, 114 96, 110 56" fill="none" stroke="#4F756D" stroke-width="3.6" stroke-linecap="round"/>
               <path d="M110 124 C90 112, 82 96, 86 82 C98 86, 108 102, 110 124 Z" fill="#9BBCAC"/>
@@ -854,7 +911,6 @@
                 <path d="M110 58 C102 44, 102 30, 110 26 C118 30, 118 44, 110 58 Z" fill="#CB96BA"/>
               </g>
             </g>
-            <!-- Pita Organik (berubah warna pas di-tap) -->
             <path id="bouquetRibbon" d="M78 136 Q110 152 142 136" fill="none" stroke="#CB96BA" stroke-width="9" stroke-linecap="round"/>
             <path id="ribbonTailL" d="M108 144 C98 158, 92 168, 86 176" fill="none" stroke="#CB96BA" stroke-width="5" stroke-linecap="round"/>
             <path id="ribbonTailR" d="M112 144 C122 158, 128 168, 134 176" fill="none" stroke="#CB96BA" stroke-width="5" stroke-linecap="round"/>
@@ -930,20 +986,18 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
       </div>
     </section>
 
-    <!-- HALAMAN 4: KUE BERTUMPUK + TIER ATAS TERPOTONG -->
+    <!-- HALAMAN 4: KUE BERTUMPUK UTUH + 2 PIRING SLICE -->
     <section class="page-view" id="page4">
       <div class="card cake-section">
         <h2 class="section-title">Tiup Lilin Dulu!</h2>
 
         <div class="cake-stage" onclick="blowCandles()">
+          <div class="cut-flash" id="cutFlash"></div>
           <div class="candles">
             <div class="candle-num">2<span class="flame" id="flame1"></span></div>
             <div class="candle-num">1<span class="flame" id="flame2"></span></div>
           </div>
-          <div class="tier-top-wrap" id="tierTopWrap">
-            <div class="tier-top-main"></div>
-            <div class="tier-top-slice"></div>
-          </div>
+          <div class="tier-top"></div>
           <div class="tier-mid"></div>
           <div class="tier-bot"></div>
           <div class="cake-plate"></div>
@@ -952,10 +1006,19 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
 
         <div class="cut-cake-box">
           <button class="btn btn-beryl" id="cutCakeBtn" onclick="cutCake()">potong kue 🍰</button>
-          <div class="slice-result" id="sliceResult">
-            <span class="slice-icon">🍰🍰</span>
-            <div class="slice-text">1 potong buat Zaki, 1 potong disimpen buat Lilie pas ketemu di Bandung</div>
+          <div class="plates-grid" id="platesGrid">
+            <div class="slice-plate" id="zakiPlate" onclick="takeZakiSlice()">
+              <span class="plate-emoji">🍰</span>
+              <div class="plate-name">Zaki</div>
+              <div class="plate-sub" id="zakiPlateSub">tap buat ambil</div>
+            </div>
+            <div class="slice-plate reserved">
+              <span class="plate-emoji">🍰</span>
+              <div class="plate-name">Lilie</div>
+              <div class="plate-sub">disimpen · Bandung</div>
+            </div>
           </div>
+          <div class="slice-caption" id="sliceCaption">1 potong buat Zaki, 1 potong disimpen buat Lilie pas ketemu di Bandung</div>
         </div>
 
         <div class="nav-row">
@@ -1002,23 +1065,47 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
 
         <div class="nav-row">
           <button class="btn btn-ghost" onclick="goPage(4)">← Kue</button>
-          <button class="btn btn-ghost" onclick="goPage(1)">Ulang dari Awal ↺</button>
+          <button class="btn btn-primary" onclick="goPage(6)">Tutup Buku →</button>
         </div>
       </div>
     </section>
 
-    <!-- PROGRESS DOTS (5 HALAMAN) -->
+    <!-- HALAMAN 6: TUTUP BUKU MINIMALIS INTERAKTIF -->
+    <section class="page-view" id="page6">
+      <div class="card closing-card">
+        <div class="closing-date">19 Desember 2026</div>
+        <div class="closing-message" id="closingMessage" onclick="tapClosing(event)">selamat bertambah usia, aku sayang kamu</div>
+        <div class="closing-tap-hint" id="closingHint">tap tulisannya buat peluk kecil</div>
+
+        <div>
+          <button class="btn btn-ghost" onclick="goPage(1)">buka ulang dari awal ↺</button>
+        </div>
+        <div>
+          <a class="closing-wa-hint" href="https://wa.me/6287784015656?text=hi%2C%20aku%20kembali%20sayang%20%3ADD" target="_blank" rel="noopener">belum sempat kirim sinyal? balik ke WhatsApp →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS DOTS (6 HALAMAN) -->
     <div class="progress-dots">
       <button class="dot active" onclick="goPage(1)" aria-label="Halaman 1"></button>
       <button class="dot" onclick="goPage(2)" aria-label="Halaman 2"></button>
       <button class="dot" onclick="goPage(3)" aria-label="Halaman 3"></button>
       <button class="dot" onclick="goPage(4)" aria-label="Halaman 4"></button>
       <button class="dot" onclick="goPage(5)" aria-label="Halaman 5"></button>
+      <button class="dot" onclick="goPage(6)" aria-label="Halaman 6"></button>
     </div>
-    <div class="page-label" id="pageLabel">1 / 5</div>
+    <div class="page-label" id="pageLabel">1 / 6</div>
   </div>
 
   <script>
+    /* ========= HAPTIC HELPER ========= */
+    function haptic(pattern) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
     /* ========= LOADING SCREEN ========= */
     const loaderPhotos = ["zaki1.jpg", "zaki2.jpg", "zaki3.jpg", "zaki4.jpg"];
     let loaderPhotoIdx = 0;
@@ -1046,6 +1133,7 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
     }
 
     function boopLoader(e) {
+      haptic(15);
       const wrap = document.getElementById("loaderFaceWrap");
       wrap.classList.remove("boop");
       void wrap.offsetWidth;
@@ -1069,14 +1157,14 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
       if (screen) screen.classList.add("hide");
     }
 
-    /* ========= MULTI-PAGE NAVIGATION ========= */
+    /* ========= MULTI-PAGE NAVIGATION (6 HALAMAN) ========= */
     function goPage(num) {
       document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
       document.getElementById("page" + num).classList.add("active");
 
       const dots = document.querySelectorAll(".dot");
       dots.forEach((d, idx) => d.classList.toggle("active", idx === num - 1));
-      document.getElementById("pageLabel").textContent = `${num} / 5`;
+      document.getElementById("pageLabel").textContent = `${num} / 6`;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1090,6 +1178,7 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
     let ribbonIdx = 0;
 
     function tapBouquet(e) {
+      haptic(15);
       ribbonIdx = (ribbonIdx + 1) % ribbonThemes.length;
       const theme = ribbonThemes[ribbonIdx];
       document.getElementById("bouquetRibbon").setAttribute("stroke", theme.color);
@@ -1113,11 +1202,13 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
     ];
     let quoteIdx = 0;
     function cycleQuote() {
+      haptic(12);
       quoteIdx = (quoteIdx + 1) % microQuotes.length;
       document.getElementById("microQuote").textContent = microQuotes[quoteIdx];
     }
 
     function popSeal() {
+      haptic(25);
       const seal = document.getElementById("waxSeal");
       seal.classList.add("popped");
       spawnPetals(["💌", "✨", "🌸"], 16);
@@ -1141,6 +1232,7 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
     let openedCount = 0;
 
     function shakeJar() {
+      haptic([28, 35, 28]);
       const jar = document.getElementById("jarWrapper");
       jar.classList.remove("jar-shake");
       void jar.offsetWidth;
@@ -1164,11 +1256,12 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
       }, 280);
     }
 
-    /* ========= HALAMAN 4: KUE & POTONG KUE ========= */
+    /* ========= HALAMAN 4: KUE BERTUMPUK + 2 PIRING SLICE ========= */
     let candlesOut = false;
     function blowCandles() {
       if (candlesOut) return;
       candlesOut = true;
+      haptic(45);
       document.getElementById("flame1").classList.add("out");
       document.getElementById("flame2").classList.add("out");
       document.getElementById("cakeStatus").textContent = "Yeay! Semoga semua doa kamu terkabul ya, sayang ❤️";
@@ -1176,10 +1269,24 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
     }
 
     function cutCake() {
-      document.getElementById("tierTopWrap").classList.add("cut");
-      document.getElementById("sliceResult").classList.add("show");
+      haptic([20, 40, 20]);
+      const flash = document.getElementById("cutFlash");
+      flash.classList.remove("active");
+      void flash.offsetWidth;
+      flash.classList.add("active");
+
+      document.getElementById("platesGrid").classList.add("show");
+      document.getElementById("sliceCaption").classList.add("show");
       document.getElementById("cutCakeBtn").textContent = "udah dipotong! 🍰";
       spawnPetals(["🍰", "✨", "💗"], 14);
+    }
+
+    function takeZakiSlice() {
+      haptic(18);
+      const plate = document.getElementById("zakiPlate");
+      plate.classList.add("taken");
+      document.getElementById("zakiPlateSub").textContent = "udah masuk piring Zaki";
+      spawnFloatReact(window.innerWidth / 2, window.innerHeight * 0.65, "🤍");
     }
 
     /* ========= HALAMAN 5: POMPA KANGEN (0% -> 200%) ========= */
@@ -1199,9 +1306,11 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
       pumpFill.style.width = `${Math.min(100, pumpVal / 2)}%`;
 
       if (pumpVal < 50) {
+        haptic(12);
         pumpFill.style.background = "#9BBCAC";
         pumpStatus.textContent = "Tahan atau tap terus biar tangkinya naik yaa...";
       } else if (pumpVal < 100) {
+        haptic(15);
         pumpFill.style.background = "#B0B3D6";
         pumpStatus.textContent = "Setengah jalan! Sedikit lagi penuh 💗";
         if (lastMilestone < 50) {
@@ -1214,6 +1323,7 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
         waBtn.classList.add("ready");
         if (lastMilestone < 100) {
           lastMilestone = 100;
+          haptic([35, 25, 45]);
           spawnPetals(["🌸", "💗", "✨"], 14);
         }
       } else if (pumpVal < 200) {
@@ -1221,6 +1331,7 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
         pumpStatus.textContent = "Wah udah lewat batas 150%! Kangen banget nih ya 🥰";
         if (lastMilestone < 150) {
           lastMilestone = 150;
+          haptic(25);
           spawnFloatReact(window.innerWidth / 2, window.innerHeight * 0.62, "🔥");
         }
       } else {
@@ -1228,6 +1339,7 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
         pumpStatus.textContent = "OVERLOAD 200%! Langsung kirim sinyal ke Lilie sekarang!";
         if (lastMilestone < 200) {
           lastMilestone = 200;
+          haptic([60, 40, 60, 40, 90]);
           spawnPetals(["🌸", "🌷", "💗", "🎉"], 28);
         }
       }
@@ -1258,9 +1370,24 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
         pumpStatus.textContent = "Pompa dulu sampai minimal 100% biar sinyalnya kekirim!";
         return;
       }
+      haptic([30, 30, 50]);
       spawnPetals(["🌸", "🌷", "💗", "✨"], 34);
       const waUrl = "https://wa.me/6287784015656?text=hi%2C%20aku%20kembali%20sayang%20%3ADD";
       setTimeout(() => { window.open(waUrl, "_blank"); }, 900);
+    }
+
+    /* ========= HALAMAN 6: TUTUP BUKU MINIMALIS ========= */
+    function tapClosing(e) {
+      haptic(20);
+      const msg = document.getElementById("closingMessage");
+      msg.classList.remove("popped");
+      void msg.offsetWidth;
+      msg.classList.add("popped");
+      setTimeout(() => msg.classList.remove("popped"), 520);
+
+      document.getElementById("closingHint").textContent = "peluk jauh dari bandung 🤍";
+      spawnPetals(["🌸", "🤍", "✨"], 14);
+      spawnFloatReact(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight * 0.45, "🤍");
     }
 
     /* ========= HELPERS ========= */
