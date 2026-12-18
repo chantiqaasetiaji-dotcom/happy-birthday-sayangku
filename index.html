@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy 21st Birthday, Zaki!</title>
+  <title>Happy Zaki Day — 21st Birthday</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --vanilla-cream: #FFF8EE;
@@ -15,16 +15,13 @@
       --sage-leaf: #A8C3B1;
       --misty-sky: #C8DCE8;
       --midnight-lagoon: #1E3A4C;
-      --card-bg: #FFFFFF;
-      --text-main: #2A343D;
-      --text-muted: #5C6B73;
+      --surface-soft: #FDF5EC;
+      --text-main: var(--midnight-lagoon);
+      --text-muted: #4C6473;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -32,69 +29,210 @@
       color: var(--text-main);
       line-height: 1.7;
       overflow-x: hidden;
-      background-image: radial-gradient(var(--blush-petal) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(247, 214, 218, 0.55) 0, transparent 34%),
+        radial-gradient(circle at 88% 24%, rgba(200, 220, 232, 0.55) 0, transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(168, 195, 177, 0.4) 0, transparent 42%);
+    }
+
+    /* Loading Screen dengan 4 foto Zaki bergerak & berganti */
+    #loadingScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: var(--vanilla-cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #loadingScreen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-face-wrap {
+      width: 126px;
+      height: 126px;
+      border-radius: 999px;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--blush-petal), var(--sage-leaf), var(--misty-sky));
+      box-shadow: 0 12px 26px rgba(30, 58, 76, 0.14);
+      animation: faceFloatMove 1.8s ease-in-out infinite;
+    }
+
+    .loader-face {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      display: block;
+    }
+
+    @keyframes faceFloatMove {
+      0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+      50% { transform: translateY(-10px) rotate(4deg) scale(1.04); }
+    }
+
+    .loader-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2.35rem;
+      color: var(--rosewood);
+      line-height: 1.1;
+    }
+
+    .loader-sub { font-size: 0.9rem; color: var(--text-muted); }
+
+    .loader-bar {
+      width: 210px;
+      height: 8px;
+      background: var(--blush-petal);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--midnight-lagoon);
+      border-radius: 999px;
+      transition: width 0.8s ease;
+    }
+
+    .skip-btn {
+      margin-top: 4px;
+      background: transparent;
+      border: none;
+      color: var(--rosewood);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      padding: 28px 20px 84px;
     }
 
-    /* Header / Hero */
-    .hero {
-      text-align: center;
-      padding: 40px 20px 30px;
+    /* Hero / Laman Awal ala kartu */
+    .hero-card {
+      background: var(--surface-soft);
+      border-radius: 30px;
+      padding: 28px 22px 30px;
       margin-bottom: 32px;
+      border: 2px solid var(--blush-petal);
+      box-shadow: 0 16px 36px rgba(30, 58, 76, 0.08);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .badge {
+    .top-pill {
       display: inline-block;
-      background: var(--blush-petal);
-      color: var(--rosewood);
-      font-size: 0.8rem;
+      background: var(--misty-sky);
+      color: var(--midnight-lagoon);
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
       padding: 6px 16px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      border: 1px solid var(--sage-leaf);
+      margin-bottom: 14px;
     }
 
-    h1 {
+    .bouquet-wrap {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bouquetSway 3.6s ease-in-out infinite;
+    }
+
+    @keyframes bouquetSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    .hero-inner-frame {
+      background: var(--vanilla-cream);
+      border: 2px dashed var(--rosewood);
+      border-radius: 22px;
+      padding: 28px 48px;
+      position: relative;
+    }
+
+    .corner-face {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 3px solid var(--blush-petal);
+      box-shadow: 0 6px 14px rgba(30, 58, 76, 0.14);
+      background: var(--misty-sky);
+    }
+
+    .corner-face.tl { top: -12px; left: -12px; transform: rotate(-10deg); }
+    .corner-face.tr { top: -12px; right: -12px; transform: rotate(10deg); }
+    .corner-face.bl { bottom: -12px; left: -12px; transform: rotate(8deg); }
+    .corner-face.br { bottom: -12px; right: -12px; transform: rotate(-8deg); }
+
+    .hero-title {
       font-family: 'Caveat', cursive;
-      font-size: 3.4rem;
-      line-height: 1.1;
+      font-size: 2.9rem;
+      line-height: 1.05;
       color: var(--midnight-lagoon);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
-    .subtitle {
-      font-size: 1rem;
-      color: var(--text-muted);
+    .hero-sub { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 14px; }
+    .hero-cta-note { font-size: 0.88rem; color: var(--text-main); margin-bottom: 12px; }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--rosewood);
+      color: var(--vanilla-cream);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 26px;
+      border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(158, 82, 94, 0.28);
+      transition: transform 0.15s ease, background 0.2s ease;
     }
+
+    .btn-open:hover { background: var(--midnight-lagoon); transform: translateY(-2px); }
 
     /* Card Style */
     .card {
-      background: var(--card-bg);
+      background: var(--surface-soft);
       border-radius: 24px;
       padding: 32px 28px;
       margin-bottom: 32px;
       box-shadow: 0 12px 30px rgba(30, 58, 76, 0.06);
-      border: 2px solid rgba(247, 214, 218, 0.6);
-      position: relative;
+      border: 2px solid var(--blush-petal);
     }
 
     .section-title {
       font-family: 'Caveat', cursive;
-      font-size: 2.2rem;
+      font-size: 2.25rem;
       color: var(--rosewood);
       text-align: center;
       margin-bottom: 20px;
     }
 
-    /* Surat Panjang */
     .letter-body {
       font-size: 0.98rem;
       color: var(--text-main);
@@ -103,15 +241,8 @@
     }
 
     /* Note Jar */
-    .jar-section {
-      text-align: center;
-    }
-
-    .jar-hint {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
+    .jar-section, .cake-section, .verified-card { text-align: center; }
+    .jar-hint { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px; }
 
     .jar-wrapper {
       display: inline-block;
@@ -120,13 +251,7 @@
       transition: transform 0.2s ease;
     }
 
-    .jar-wrapper:active {
-      transform: scale(0.96);
-    }
-
-    .jar-shake {
-      animation: shake 0.55s cubic-bezier(.36,.07,.19,.97) both;
-    }
+    .jar-shake { animation: shake 0.55s cubic-bezier(.36,.07,.19,.97) both; }
 
     @keyframes shake {
       10%, 90% { transform: translate3d(-3px, 0, 0) rotate(-3deg); }
@@ -135,16 +260,12 @@
       40%, 60% { transform: translate3d(6px, 0, 0) rotate(5deg); }
     }
 
-    .jar-svg {
-      width: 170px;
-      height: auto;
-      filter: drop-shadow(0 10px 15px rgba(30, 58, 76, 0.1));
-    }
+    .jar-svg { width: 165px; height: auto; }
 
     .btn {
       display: inline-block;
       background: var(--midnight-lagoon);
-      color: #fff;
+      color: var(--vanilla-cream);
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 600;
@@ -152,17 +273,14 @@
       border: none;
       border-radius: 999px;
       cursor: pointer;
-      margin-top: 16px;
+      margin-top: 14px;
       transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .btn:hover {
-      background: var(--rosewood);
-      transform: translateY(-2px);
-    }
+    .btn:hover { background: var(--rosewood); transform: translateY(-2px); }
 
     .note-display {
-      margin-top: 24px;
+      margin-top: 22px;
       min-height: 110px;
       display: flex;
       align-items: center;
@@ -177,6 +295,9 @@
       width: 100%;
       box-shadow: 0 8px 20px rgba(30, 58, 76, 0.08);
       border-top: 6px solid var(--blush-petal);
+      border-right: 1px solid var(--misty-sky);
+      border-bottom: 1px solid var(--misty-sky);
+      border-left: 1px solid var(--misty-sky);
       font-family: 'Caveat', cursive;
       font-size: 1.65rem;
       line-height: 1.3;
@@ -185,113 +306,36 @@
       transform: rotate(-1deg);
     }
 
-    .note-symbol {
-      display: block;
-      font-size: 1.8rem;
-      margin-bottom: 6px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    .note-counter {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 10px;
-    }
+    .note-symbol { display: block; font-size: 1.8rem; margin-bottom: 6px; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .note-counter { font-size: 0.8rem; color: var(--text-muted); margin-top: 10px; }
 
     @keyframes popIn {
       from { opacity: 0; transform: translateY(16px) scale(0.92) rotate(-3deg); }
       to { opacity: 1; transform: translateY(0) scale(1) rotate(-1deg); }
     }
 
-    /* Kue Ulang Tahun 21 */
-    .cake-section {
-      text-align: center;
-    }
-
-    .cake-stage {
-      position: relative;
-      display: inline-block;
-      margin: 20px auto 10px;
-      cursor: pointer;
-    }
-
-    .candles {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: -8px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .candle-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 2.8rem;
-      line-height: 1;
-      color: var(--rosewood);
-      position: relative;
-      text-shadow: 2px 2px 0 var(--blush-petal);
-    }
-
+    /* Kue 21 */
+    .cake-stage { display: inline-block; margin: 16px auto 10px; cursor: pointer; }
+    .candles { display: flex; justify-content: center; gap: 14px; margin-bottom: -8px; position: relative; z-index: 2; }
+    .candle-num { font-weight: 800; font-size: 2.8rem; line-height: 1; color: var(--rosewood); position: relative; text-shadow: 2px 2px 0 var(--blush-petal); }
     .flame {
-      position: absolute;
-      top: -22px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 14px;
-      height: 20px;
-      background: radial-gradient(circle at 50% 70%, #FFF7B2 0%, #FFA94D 55%, #FF6B6B 100%);
+      position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+      width: 14px; height: 20px;
+      background: radial-gradient(circle at 50% 70%, var(--vanilla-cream) 0%, var(--blush-petal) 55%, var(--rosewood) 100%);
       border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
       animation: flicker 0.25s infinite alternate;
-      transition: opacity 0.4s ease, transform 0.4s ease;
     }
+    .flame.out { opacity: 0; transform: translateX(-50%) scale(0.2); animation: none; }
+    @keyframes flicker { from { transform: translateX(-50%) scale(1) rotate(-3deg); } to { transform: translateX(-50%) scale(1.08) rotate(3deg); } }
+    .cake-body { width: 220px; height: 100px; background: var(--blush-petal); border-radius: 18px 18px 10px 10px; box-shadow: inset 0 -18px 0 var(--rosewood); border-top: 14px solid var(--vanilla-cream); }
+    .cake-plate { width: 260px; height: 14px; background: var(--misty-sky); border-radius: 999px; margin: 0 auto; }
+    .cake-status { margin-top: 14px; font-size: 0.95rem; font-weight: 600; color: var(--rosewood); }
 
-    .flame.out {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.2);
-      animation: none;
-    }
-
-    @keyframes flicker {
-      from { transform: translateX(-50%) scale(1) rotate(-3deg); }
-      to { transform: translateX(-50%) scale(1.08) rotate(3deg); }
-    }
-
-    .cake-body {
-      width: 220px;
-      height: 100px;
-      background: var(--blush-petal);
-      border-radius: 18px 18px 10px 10px;
-      position: relative;
-      box-shadow: inset 0 -18px 0 var(--rosewood), 0 10px 20px rgba(30, 58, 76, 0.08);
-      border-top: 14px solid #FFFDF9;
-    }
-
-    .cake-plate {
-      width: 260px;
-      height: 14px;
-      background: var(--misty-sky);
-      border-radius: 999px;
-      margin: 0 auto;
-    }
-
-    .cake-status {
-      margin-top: 14px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--rosewood);
-    }
-
-    /* Penutup & Meteran Kangen */
+    /* Verified Card */
     .verified-card {
-      background: linear-gradient(135deg, #FFFDF9, var(--vanilla-cream));
+      background: linear-gradient(155deg, var(--vanilla-cream), var(--misty-sky) 160%);
       border: 2px dashed var(--sage-leaf);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
     }
-
     .stamp {
       display: inline-block;
       border: 3px solid var(--rosewood);
@@ -303,92 +347,79 @@
       padding: 6px 14px;
       border-radius: 8px;
       transform: rotate(-6deg);
-      margin: 14px 0 18px;
-      background: rgba(247, 214, 218, 0.25);
+      margin: 12px 0 18px;
+      background: var(--blush-petal);
     }
+    .meter-box { background: var(--vanilla-cream); border: 1px solid var(--misty-sky); border-radius: 16px; padding: 18px; margin: 18px 0; }
+    .meter-label { font-size: 0.9rem; font-weight: 700; color: var(--midnight-lagoon); margin-bottom: 10px; }
+    .meter-track { width: 100%; height: 14px; background: var(--misty-sky); border-radius: 999px; overflow: hidden; }
+    .meter-fill { width: 100%; height: 100%; background: linear-gradient(90deg, var(--sage-leaf), var(--blush-petal), var(--rosewood)); border-radius: 999px; }
+    .btn-wa { background: var(--rosewood); font-size: 1rem; padding: 14px 30px; }
+    .btn-wa:hover { background: var(--midnight-lagoon); }
 
-    .meter-box {
-      background: rgba(200, 220, 232, 0.3);
-      border-radius: 16px;
-      padding: 18px;
-      margin: 18px 0;
-    }
+    .petal { position: fixed; top: -30px; font-size: 1.4rem; pointer-events: none; z-index: 9999; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(108vh) rotate(360deg); opacity: 0.2; } }
 
-    .meter-label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--midnight-lagoon);
-      margin-bottom: 10px;
-    }
+    footer { text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 16px; }
 
-    .meter-track {
-      width: 100%;
-      height: 14px;
-      background: #E8EFF3;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .meter-fill {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--sage-leaf), var(--blush-petal), var(--rosewood));
-      border-radius: 999px;
-      animation: pulseBar 2s infinite ease-in-out;
-    }
-
-    @keyframes pulseBar {
-      0%, 100% { opacity: 0.9; }
-      50% { opacity: 1; }
-    }
-
-    .btn-wa {
-      background: var(--rosewood);
-      font-size: 1rem;
-      padding: 14px 30px;
-    }
-
-    .btn-wa:hover {
-      background: var(--midnight-lagoon);
-    }
-
-    /* Kelopak Bunga Falling */
-    .petal {
-      position: fixed;
-      top: -30px;
-      font-size: 1.4rem;
-      pointer-events: none;
-      z-index: 9999;
-      animation: fall linear forwards;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(108vh) rotate(360deg);
-        opacity: 0.2;
-      }
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 20px;
+    @media (max-width: 520px) {
+      .hero-inner-frame { padding: 28px 34px; }
+      .corner-face { width: 46px; height: 46px; }
+      .hero-title { font-size: 2.35rem; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Loading Screen 4 Foto Zaki Bergerak -->
+  <div id="loadingScreen">
+    <div class="loader-face-wrap">
+      <img id="loaderFaceImg" src="zaki1.jpg" alt="Loading Zaki" class="loader-face" onerror="this.style.display='none'" />
+    </div>
+    <div class="loader-title">Lagi nyiapin Zaki...</div>
+    <div class="loader-sub">Tunggu sebentar ya, kado kecilnya lagi jalan ✨</div>
+    <div class="loader-bar">
+      <div class="loader-bar-fill" id="loaderBarFill"></div>
+    </div>
+    <button class="skip-btn" onclick="hideLoader()">masuk langsung</button>
+  </div>
+
   <div class="container">
-    <!-- Hero -->
-    <header class="hero">
-      <div class="badge">21st Birthday Edition</div>
-      <h1>Selamat Ulang Tahun, Zaki!</h1>
-      <p class="subtitle">Sebuah ruang kecil buat ngerayain kamu dari jauh ✨</p>
+    <!-- Laman Awal / Hero -->
+    <header class="hero-card">
+      <div class="top-pill">✨ Happy Zaki Day ✨</div>
+
+      <div class="bouquet-wrap" aria-hidden="true">
+        <svg viewBox="0 0 160 160" width="150" height="150" xmlns="http://www.w3.org/2000/svg">
+          <path d="M52 92 L108 92 L92 146 L68 146 Z" fill="#A8C3B1" stroke="#1E3A4C" stroke-width="2.5"/>
+          <path d="M58 112 Q80 124 102 112" fill="none" stroke="#1E3A4C" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="62" cy="72" r="18" fill="#9E525E"/>
+          <circle cx="98" cy="72" r="18" fill="#9E525E"/>
+          <circle cx="80" cy="54" r="20" fill="#F7D6DA"/>
+          <circle cx="52" cy="54" r="12" fill="#FFF8EE"/>
+          <circle cx="108" cy="54" r="12" fill="#FFF8EE"/>
+          <circle cx="80" cy="80" r="14" fill="#C8DCE8"/>
+          <circle cx="80" cy="74" r="5" fill="#1E3A4C"/>
+          <ellipse cx="42" cy="82" rx="14" ry="7" transform="rotate(-25 42 82)" fill="#A8C3B1"/>
+          <ellipse cx="118" cy="82" rx="14" ry="7" transform="rotate(25 118 82)" fill="#A8C3B1"/>
+        </svg>
+      </div>
+
+      <div class="hero-inner-frame">
+        <img src="zaki1.jpg" alt="Zaki" class="corner-face tl" onerror="this.style.display='none'" />
+        <img src="zaki2.jpg" alt="Zaki" class="corner-face tr" onerror="this.style.display='none'" />
+        <img src="zaki3.jpg" alt="Zaki" class="corner-face bl" onerror="this.style.display='none'" />
+        <img src="zaki4.jpg" alt="Zaki" class="corner-face br" onerror="this.style.display='none'" />
+
+        <h1 class="hero-title">happy birthday sayangku 🤍</h1>
+        <p class="hero-sub">sedikit ruang kecil untuk ngerayain kamu ✨</p>
+        <p class="hero-cta-note">aku punya hadiah kecil kecilan buat kamu, ayo buka</p>
+        <a href="#surat" class="btn-open">buka hadiah nya 🎁</a>
+      </div>
     </header>
 
     <!-- Surat Panjang -->
-    <section class="card">
+    <section class="card" id="surat">
       <h2 class="section-title">Surat Buat Kamu</h2>
       <div class="letter-body">hey sayangku selamat ulang tahun ❤️
 
@@ -410,25 +441,17 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
 
       <div class="jar-wrapper" id="jarWrapper" onclick="shakeJar()">
         <svg class="jar-svg" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
-          <!-- Tutup -->
           <rect x="48" y="10" width="84" height="22" rx="8" fill="#9E525E"/>
           <rect x="54" y="32" width="72" height="10" rx="4" fill="#F7D6DA"/>
-          <!-- Badan Kaca -->
-          <path d="M40 50 Q40 42 56 42 L124 42 Q140 42 140 50 L150 90 Q158 145 142 195 Q138 208 118 208 L62 208 Q42 208 38 195 Q22 145 30 90 Z" fill="#C8DCE8" fill-opacity="0.55" stroke="#1E3A4C" stroke-width="4"/>
-          <!-- Kertas-kertas kecil di dalam -->
+          <path d="M40 50 Q40 42 56 42 L124 42 Q140 42 140 50 L150 90 Q158 145 142 195 Q138 208 118 208 L62 208 Q42 208 38 195 Q22 145 30 90 Z" fill="#C8DCE8" fill-opacity="0.65" stroke="#1E3A4C" stroke-width="4"/>
           <rect x="54" y="145" width="32" height="22" rx="4" fill="#F7D6DA" transform="rotate(-12 70 156)"/>
           <rect x="88" y="152" width="34" height="22" rx="4" fill="#A8C3B1" transform="rotate(10 105 163)"/>
           <rect x="68" y="170" width="36" height="22" rx="4" fill="#FFF8EE" transform="rotate(-4 86 181)"/>
-          <rect x="48" y="120" width="30" height="20" rx="4" fill="#FFF8EE" transform="rotate(18 63 130)"/>
-          <rect x="94" y="125" width="32" height="20" rx="4" fill="#F7D6DA" transform="rotate(-15 110 135)"/>
-          <!-- Kilau kaca -->
-          <path d="M48 75 Q44 120 48 165" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+          <path d="M48 75 Q44 120 48 165" stroke="#FFF8EE" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
         </svg>
       </div>
 
-      <div>
-        <button class="btn" onclick="shakeJar()">Kocok Jar</button>
-      </div>
+      <div><button class="btn" onclick="shakeJar()">Kocok Jar</button></div>
 
       <div class="note-display" id="noteDisplay">
         <p class="jar-hint" style="margin:0;">Belum ada catatan yang keluar — kocok dulu ya!</p>
@@ -436,7 +459,7 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
       <div class="note-counter" id="noteCounter">0 / 6 catatan terbuka</div>
     </section>
 
-    <!-- Kue Tiup Lilin 21 -->
+    <!-- Kue 21 -->
     <section class="card cake-section">
       <h2 class="section-title">Tiup Lilin Dulu</h2>
       <p class="jar-hint">Make a wish dulu di hati, terus klik kuenya buat niup lilin angka 21.</p>
@@ -449,11 +472,10 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
         <div class="cake-body"></div>
         <div class="cake-plate"></div>
       </div>
-
       <div class="cake-status" id="cakeStatus">Klik kuenya untuk tiup lilin</div>
     </section>
 
-    <!-- Kartu Penutup & Tombol WA -->
+    <!-- Kartu Penutup -->
     <section class="card verified-card">
       <h2 class="section-title">Bukti Sudah Membaca Sampai Habis</h2>
       <div class="stamp">21st Club Verified</div>
@@ -463,52 +485,50 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
 
       <div class="meter-box">
         <div class="meter-label">Meteran Kangen Mini: 100% Penuh</div>
-        <div class="meter-track">
-          <div class="meter-fill"></div>
-        </div>
+        <div class="meter-track"><div class="meter-fill"></div></div>
       </div>
 
       <button class="btn btn-wa" onclick="sendMissSignal()">kirim sinyal kangen 🌸</button>
     </section>
 
-    <footer>
-      Dibuat khusus buat Zaki di umur ke-21 ❤️
-    </footer>
+    <footer>Dibuat khusus buat Zaki di umur ke-21 ❤️</footer>
   </div>
 
   <script>
-    // Data 6 Catatan Note Jar dengan simbol lucu
-    const jarNotes = [
-      {
-        text: "aku bangga banget sama kamu, bahkan di hari-hari yang menurutmu biasa aja",
-        symbol: "✨👍",
-        color: "#F7D6DA"
-      },
-      {
-        text: "makasih ya udah berani nyoba lagi dan nggak nyerah di tengah jalan",
-        symbol: "🌱💪",
-        color: "#A8C3B1"
-      },
-      {
-        text: "kalau lagi capek banget ga usah dipaksain, istirahat sebentar ya",
-        symbol: "🌙☕",
-        color: "#C8DCE8"
-      },
-      {
-        text: "makasih udah jadi orang baik dan sabar selama ini",
-        symbol: "🧸🤍",
-        color: "#F7D6DA"
-      },
-      {
-        text: "you're doing great, sayang. pelan-pelan ya, yang penting jalan terus",
-        symbol: "👟💗",
-        color: "#C8DCE8"
-      },
-      {
-        text: "kalau hari kamu berat, tarik napas dulu. kamu nggak harus nyelesain semuanya sekaligus",
-        symbol: "🌬️🌟",
-        color: "#A8C3B1"
+    const loaderPhotos = ["zaki1.jpg", "zaki2.jpg", "zaki3.jpg", "zaki4.jpg"];
+    let loaderIdx = 0;
+    const loaderTimer = setInterval(() => {
+      loaderIdx = (loaderIdx + 1) % loaderPhotos.length;
+      const img = document.getElementById("loaderFaceImg");
+      if (img) {
+        img.style.display = "block";
+        img.src = loaderPhotos[loaderIdx];
       }
+    }, 450);
+
+    function hideLoader() {
+      clearInterval(loaderTimer);
+      const bar = document.getElementById("loaderBarFill");
+      const screen = document.getElementById("loadingScreen");
+      if (bar) bar.style.width = "100%";
+      setTimeout(() => {
+        if (screen) screen.classList.add("hide");
+      }, 250);
+    }
+
+    window.addEventListener("load", () => {
+      const bar = document.getElementById("loaderBarFill");
+      if (bar) bar.style.width = "100%";
+      setTimeout(hideLoader, 1800);
+    });
+
+    const jarNotes = [
+      { text: "aku bangga banget sama kamu, bahkan di hari-hari yang menurutmu biasa aja", symbol: "✨👍", color: "#F7D6DA" },
+      { text: "makasih ya udah berani nyoba lagi dan nggak nyerah di tengah jalan", symbol: "🌱💪", color: "#A8C3B1" },
+      { text: "kalau lagi capek banget ga usah dipaksain, istirahat sebentar ya", symbol: "🌙☕", color: "#C8DCE8" },
+      { text: "makasih udah jadi orang baik dan sabar selama ini", symbol: "🧸🤍", color: "#F7D6DA" },
+      { text: "you're doing great, sayang. pelan-pelan ya, yang penting jalan terus", symbol: "👟💗", color: "#C8DCE8" },
+      { text: "kalau hari kamu berat, tarik napas dulu. kamu nggak harus nyelesain semuanya sekaligus", symbol: "🌬️🌟", color: "#A8C3B1" }
     ];
 
     let availableNotes = [...jarNotes];
@@ -517,7 +537,7 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
     function shakeJar() {
       const jar = document.getElementById("jarWrapper");
       jar.classList.remove("jar-shake");
-      void jar.offsetWidth; // reset animasi
+      void jar.offsetWidth;
       jar.classList.add("jar-shake");
 
       setTimeout(() => {
@@ -529,8 +549,7 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
         const note = availableNotes.splice(idx, 1)[0];
         openedCount++;
 
-        const display = document.getElementById("noteDisplay");
-        display.innerHTML = `
+        document.getElementById("noteDisplay").innerHTML = `
           <div class="sticky-note" style="border-top-color: ${note.color}">
             <span class="note-symbol">${note.symbol}</span>
             ${note.text}
@@ -540,7 +559,6 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
       }, 300);
     }
 
-    // Kue tiup lilin
     let candlesOut = false;
     function blowCandles() {
       if (candlesOut) return;
@@ -551,7 +569,6 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
       spawnPetals(["✨", "🎉", "🌸", "💛"], 26);
     }
 
-    // Hujan kelopak bunga
     function spawnPetals(symbols, count) {
       for (let i = 0; i < count; i++) {
         const el = document.createElement("div");
@@ -565,13 +582,10 @@ sekali lagi selamat ulang tahun sayangku, i hope we can meet as soon as possible
       }
     }
 
-    // Tombol Kirim Sinyal Kangen -> Hujan kelopak + buka WhatsApp
     function sendMissSignal() {
       spawnPetals(["🌸", "🌷", "💗", "✨"], 35);
       const waUrl = "https://wa.me/6287784015656?text=hi%2C%20aku%20kembali%20sayang%20%3ADD";
-      setTimeout(() => {
-        window.open(waUrl, "_blank");
-      }, 1200);
+      setTimeout(() => { window.open(waUrl, "_blank"); }, 1200);
     }
   </script>
 </body>
